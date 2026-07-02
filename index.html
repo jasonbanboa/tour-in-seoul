@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    * {box-sizing: border-box; padding: 0; margin: 0;}
+    main {
+      overflow-y: hidden;
+      height: 100dvh;
+    }
+    #section-slider {
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.5s ease-in;
+    }
+    section {
+      height: 100dvh;
+      display: grid;
+      place-items: center;
+    }
+
+    #name {
+      width: 1000px;
+      height: 600px;
+      background-color: #eee;
+      display: grid;
+      place-items: center;
+    }
+  </style>
+
+
+</head>
+<body>
+  <main class="cont">
+    <div id="section-slider">
+    <section>
+      <div class="div">
+        <label for="name-input">
+          페이지로 이동 할때 사용할 이름을 입력해주세요
+        </label>
+        <br>
+        <input id="name-input" type="text" name="name">
+        <button id="to-schedule">이동</button>
+      </div>
+    </section>
+    <section>
+      <button id="re-input">이름 재입력</button>
+      <div id="name">
+      </div>
+    </section>
+    </div>
+  </main>
+  <script>
+    const $sectionSlider = document.querySelector('#section-slider');
+    const $nameInput = document.querySelector('#name-input');
+    const $nameSection = document.querySelector('#name');
+    
+    const $toScheduleBtn = document.querySelector('#to-schedule');
+    $toScheduleBtn.onclick = () => {
+      const name = $nameInput.value.trim();
+      if (!name) return alert('이름이 없습니다 입력해주세요');
+      
+      history.pushState({ name }, '', '/schedule');
+      $sectionSlider.style.transform = 'translateY(-100dvh)';
+      $nameSection.textContent = JSON.stringify(history.state);
+    }
+
+    const $reInputBtn = document.querySelector('#re-input');
+    $reInputBtn.onclick = () => {
+      history.back();
+      $sectionSlider.style.transform = 'translateY(0dvh)';
+    }
+    
+    window.onpopstate = () => {
+      $sectionSlider.style.transform = 'translateY(0)';
+    }
+
+  </script>
+</body>
+</html>

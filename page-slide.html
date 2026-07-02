@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    * { box-sizing: border-box; padding: 0; margin: 0; }
+    main {
+      overflow-y: hidden;
+      height: 100dvh;
+    }
+
+    #section-slider {
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.5s ease-in;
+    }
+
+    section {
+      height: 100dvh;
+      display: grid;
+      place-items: center;
+    }
+
+  </style>
+</head>
+
+<body>
+  <main class="cont">
+    <div id="section-slider">
+    <section>
+      <button id="to-schedule">이동</button>
+    </section>
+    <section>
+      <button id="re-input">이름 재입력</button>
+    </section>
+    </div>
+  </main>
+
+  <script>
+    const $sectionSlider = document.querySelector('#section-slider');
+    
+    const $toScheduleBtn = document.querySelector('#to-schedule');
+    $toScheduleBtn.onclick = () => {
+      $sectionSlider.style.transform = 'translateY(-100dvh)';
+    }
+
+    const $reInputBtn = document.querySelector('#re-input');
+    $reInputBtn.onclick = () => {
+      $sectionSlider.style.transform = 'translateY(0dvh)';
+    }
+    
+  </script>
+</body>
+</html>
